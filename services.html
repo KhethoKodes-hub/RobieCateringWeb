@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Rubie Catering (PTY) LTD</title>
+        <link rel="icon" href="assets/RobieCateringLogo .png" type="image/x-icon">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --teal: #008080;
+            --burnt-orange: #CC5500;
+            --dark-teal: #006666;
+            --light-teal: #20B2AA;
+            --dark-orange: #A64400;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            background-color: var(--light-gray);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            background: linear-gradient(135deg, var(--teal), var(--burnt-orange));
+            padding: 1rem 5%;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            top: 0;
+            left: 0;
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 5%;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.2);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: transform 0.3s ease;
+            text-decoration: none;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .services-hero {
+            height: 60vh;
+            background: linear-gradient(135deg, rgba(0,128,128,0.85), rgba(204,85,0,0.85)),
+                        url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2070') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            margin-top: 70px;
+        }
+
+        .services-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        /* Main Content */
+        .services-content {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Services Grid */
+        .services-intro {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 5rem;
+        }
+
+        .services-intro h2 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--teal), var(--burnt-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        .services-intro p {
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-bottom: 6rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .service-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .service-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0,128,128,0.7), rgba(204,85,0,0.7));
+            opacity: 0.9;
+        }
+
+        .service-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 5rem;
+            z-index: 1;
+        }
+
+        .service-content {
+            padding: 2.5rem;
+        }
+
+        .service-content h3 {
+            font-size: 2rem;
+            color: var(--teal);
+            margin-bottom: 1rem;
+        }
+
+        .service-content p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .service-features li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #666;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--burnt-orange);
+            font-weight: bold;
+        }
+
+        /* Why Choose Us Section */
+        .why-choose {
+            background: linear-gradient(135deg, rgba(0,128,128,0.9), rgba(204,85,0,0.9)),
+                        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070') center/cover fixed;
+            padding: 6rem 5%;
+            margin: 4rem 0;
+            color: white;
+            position: relative;
+            border-radius: 20px;
+        }
+
+        .why-choose::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.4);
+            border-radius: 20px;
+        }
+
+        .why-choose-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .why-choose h2 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .reason-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .reason-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.25);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+
+        .reason-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .reason-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .reason-card p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Process Section */
+        .process-section {
+            padding: 6rem 0;
+        }
+
+        .process-section h2 {
+            text-align: center;
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--teal), var(--burnt-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 4rem;
+        }
+
+        .process-timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--teal), var(--burnt-orange));
+            transform: translateX(-50%);
+        }
+
+        .process-step {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .process-step:nth-child(even) .step-content {
+            order: 2;
+        }
+
+        .process-step:nth-child(even) .step-number {
+            order: 1;
+        }
+
+        .step-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .step-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .step-content h3 {
+            font-size: 1.8rem;
+            color: var(--teal);
+            margin-bottom: 1rem;
+        }
+
+        .step-content p {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .step-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .step-number-circle {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--teal), var(--burnt-orange));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(0,128,128,0.05), rgba(204,85,0,0.05));
+            padding: 5rem;
+            border-radius: 20px;
+            text-align: center;
+            margin: 4rem 0;
+        }
+
+        .cta-section h2 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--teal), var(--burnt-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            color: #555;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, var(--burnt-orange), var(--dark-orange));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, var(--dark-orange), var(--burnt-orange));
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--teal), var(--dark-teal));
+            margin-left: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, var(--dark-teal), var(--teal));
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-teal), var(--dark-orange));
+            color: white;
+            text-align: center;
+            padding: 2rem 5%;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: linear-gradient(135deg, var(--teal), var(--burnt-orange));
+                width: 100%;
+                padding: 2rem;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0,0,0,0.3);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-timeline::before {
+                left: 30px;
+            }
+
+            .process-step {
+                grid-template-columns: 1fr;
+                padding-left: 80px;
+            }
+
+            .process-step:nth-child(even) .step-content {
+                order: 1;
+            }
+
+            .step-number {
+                position: absolute;
+                left: 0;
+            }
+
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 1rem;
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo"><a><img src="assets/RobieCateringLogo .png" height="80" width="80"></a></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="services-hero">
+        <div class="hero-content">
+            <h1>Our Services</h1>
+            <p>Comprehensive Catering Solutions for Industrial Workforces</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="services-content">
+        <!-- Services Intro -->
+        <section class="services-intro fade-in">
+            <h2>What We Offer</h2>
+            <p>At Rubie Catering, we provide specialized catering services designed specifically for the demanding needs of industrial environments. From mining sites to factory floors, we deliver nutritious, delicious meals that keep your workforce energized and productive.</p>
+        </section>
+
+        <!-- Services Grid -->
+        <section class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070');">
+                    <div class="service-icon">🏭</div>
+                </div>
+                <div class="service-content">
+                    <h3>Industrial Catering</h3>
+                    <p>Our core service specializes in providing daily meals for mining and factory workers in Kathu's industrial sector.</p>
+                    <ul class="service-features">
+                        <li>Nutritious, balanced meals designed for physical work</li>
+                        <li>High-volume meal preparation and service</li>
+                        <li>Flexible menu options to suit diverse tastes</li>
+                        <li>Adherence to strict dietary and safety standards</li>
+                        <li>Consistent quality and reliable delivery</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1555244162-803834f70033?q=80&w=2070');">
+                    <div class="service-icon">🍱</div>
+                </div>
+                <div class="service-content">
+                    <h3>On-Site Meal Service</h3>
+                    <p>We bring our catering services directly to your industrial location, ensuring hot, fresh meals are served on-site.</p>
+                    <ul class="service-features">
+                        <li>Mobile catering units for remote locations</li>
+                        <li>Punctual meal delivery at scheduled times</li>
+                        <li>Professional serving staff</li>
+                        <li>Clean, hygienic food service areas</li>
+                        <li>Equipment setup and cleanup included</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2070');">
+                    <div class="service-icon">📋</div>
+                </div>
+                <div class="service-content">
+                    <h3>Menu Planning & Customization</h3>
+                    <p>We work with you to create customized menus that meet your workforce's dietary needs and preferences.</p>
+                    <ul class="service-features">
+                        <li>Tailored menus for different shift patterns</li>
+                        <li>Accommodation of dietary restrictions</li>
+                        <li>Cultural and religious considerations</li>
+                        <li>Seasonal menu variations</li>
+                        <li>Nutritional planning for optimal energy</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=2070');">
+                    <div class="service-icon">👥</div>
+                </div>
+                <div class="service-content">
+                    <h3>Corporate Events & Functions</h3>
+                    <p>Professional catering for corporate gatherings, conferences, training sessions, and special events.</p>
+                    <ul class="service-features">
+                        <li>Breakfast, lunch, and dinner service</li>
+                        <li>Coffee breaks and refreshments</li>
+                        <li>Buffet or plated meal options</li>
+                        <li>Professional presentation and service</li>
+                        <li>Scalable for events of any size</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=2070');">
+                    <div class="service-icon">✨</div>
+                </div>
+                <div class="service-content">
+                    <h3>Quality Assurance & Safety</h3>
+                    <p>We maintain the highest standards of food safety and quality control in all our operations.</p>
+                    <ul class="service-features">
+                        <li>Certified food safety management systems</li>
+                        <li>Regular health and safety audits</li>
+                        <li>Temperature-controlled food storage</li>
+                        <li>Hygiene training for all staff</li>
+                        <li>Compliance with industry regulations</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?q=80&w=2070');">
+                    <div class="service-icon">💼</div>
+                </div>
+                <div class="service-content">
+                    <h3>BEE Procurement Partner</h3>
+                    <p>Partner with us to meet your BEE procurement goals while receiving exceptional catering services.</p>
+                    <ul class="service-features">
+                        <li>135% BEE contribution level</li>
+                        <li>100% women-owned enterprise</li>
+                        <li>Support economic transformation</li>
+                        <li>Compliant documentation and reporting</li>
+                        <li>Long-term partnership opportunities</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose">
+        <div class="why-choose-content">
+            <h2>Why Choose Rubie Catering</h2>
+            <div class="reasons-grid">
+                <div class="reason-card fade-in">
+                    <div class="reason-icon">🎯</div>
+                    <h3>Industry Expertise</h3>
+                    <p>Specialized experience in catering for mining and manufacturing sectors since 2019</p>
+                </div>
+                <div class="reason-card fade-in">
+                    <div class="reason-icon">⏰</div>
+                    <h3>Reliability</h3>
+                    <p>Consistent, on-time delivery every single day, regardless of conditions</p>
+                </div>
+                <div class="reason-card fade-in">
+                    <div class="reason-icon">🥗</div>
+                    <h3>Nutritious Meals</h3>
+                    <p>Balanced, energizing meals designed for physical work environments</p>
+                </div>
+                <div class="reason-card fade-in">
+                    <div class="reason-icon">🏆</div>
+                    <h3>Quality Standards</h3>
+                    <p>Unwavering commitment to food safety and hygiene excellence</p>
+                </div>
+                <div class="reason-card fade-in">
+                    <div class="reason-icon">🤝</div>
+                    <h3>BEE Partner</h3>
+                    <p>135% BEE contribution as a women-owned business</p>
+                </div>
+                <div class="reason-card fade-in">
+                    <div class="reason-icon">📍</div>
+                    <h3>Local Presence</h3>
+                    <p>Based in Kathu, we understand the local industrial community</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+        <div class="services-content">
+            <h2>How We Work</h2>
+            <div class="process-timeline">
+                <div class="process-step fade-in">
+                    <div class="step-content">
+                        <h3>Initial Consultation</h3>
+                        <p>We meet with you to understand your specific catering needs, workforce size, dietary requirements, and schedule constraints. We'll discuss menu preferences and any special considerations.</p>
+                    </div>
+                    <div class="step-number">
+                        <div class="step-number-circle">1</div>
+                    </div>
+                </div>
+
+                <div class="process-step fade-in">
+                    <div class="step-content">
+                        <h3>Custom Proposal</h3>
+                        <p>Based on our consultation, we create a tailored catering proposal including menu options, service schedule, pricing, and logistics. We ensure alignment with your budget and requirements.</p>
+                    </div>
+                    <div class="step-number">
+                        <div class="step-number-circle">2</div>
+                    </div>
+                </div>
+
+                <div class="process-step fade-in">
+                    <div class="step-content">
+                        <h3>Setup & Preparation</h3>
+                        <p>Once approved, we handle all setup logistics including site visits, equipment arrangement, staff coordination, and supply chain management to ensure smooth operations from day one.</p>
+                    </div>
+                    <div class="step-number">
+                        <div class="step-number-circle">3</div>
+                    </div>
+                </div>
+
+                <div class="process-step fade-in">
+                    <div class="step-content">
+                        <h3>Daily Service Delivery</h3>
+                        <p>Our team delivers consistent, high-quality meals according to your schedule. We maintain strict quality control, ensure food safety standards, and provide reliable service day after day.</p>
+                    </div>
+                    <div class="step-number">
+                        <div class="step-number-circle">4</div>
+                    </div>
+                </div>
+
+                <div class="process-step fade-in">
+                    <div class="step-content">
+                        <h3>Ongoing Support & Improvement</h3>
+                        <p>We regularly review service quality with you, gather feedback from your workforce, and make continuous improvements. Our partnership evolves to meet your changing needs.</p>
+                    </div>
+                    <div class="step-number">
+                        <div class="step-number-circle">5</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section fade-in">
+        <div class="services-content">
+            <h2>Ready to Get Started?</h2>
+            <p>Let's discuss how Rubie Catering can meet your industrial catering needs. Contact us today for a free consultation and customized proposal.</p>
+            <a href="index.html#contact" class="btn">Request a Quote</a>
+            <a href="tel:0767518375" class="btn btn-secondary">Call Us Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 Robie Catering (PTY) LTD. All rights reserved.</p>
+            <p>Women-Owned | 135% BEE Contribution | Serving Kathu's Industrial Community</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Robie Catering (PTY) LTD</title>
+        <link rel="icon" href="assets/RobieCateringLogo .png" type="image/x-icon">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --teal: #008080;
+            --burnt-orange: #CC5500;
+            --dark-teal: #006666;
+            --light-teal: #20B2AA;
+            --dark-orange: #A64400;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+            background-color: var(--light-gray);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            background: linear-gradient(135deg, var(--teal), var(--burnt-orange));
+            padding: 1rem 5%;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            top: 0;
+            left: 0;
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 5%;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.2);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: transform 0.3s ease;
+            text-decoration: none;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .about-hero {
+            height: 60vh;
+            background: linear-gradient(135deg, rgba(0,128,128,0.85), rgba(204,85,0,0.85)),
+                        url('./assets/hero.png') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            margin-top: 70px;
+        }
+
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        /* Main Content */
+        .about-content {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Company Overview */
+        .company-overview {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 6rem;
+            align-items: center;
+        }
+
+        .overview-image {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(0,128,128,0.7), rgba(204,85,0,0.7)),
+                        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070') center/cover;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .overview-image:hover {
+            transform: scale(1.03);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .overview-text h2 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--teal), var(--burnt-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        .overview-text p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, var(--teal), var(--burnt-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, rgba(0,128,128,0.9), rgba(204,85,0,0.9)),
+                        url('https://images.unsplash.com/photo-1555244162-803834f70033?q=80&w=2070') center/cover fixed;
+            padding: 5rem 5%;
+            margin: 4rem 0;
+            color: white;
+            position: relative;
+            border-radius: 20px;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+        }
+
+        .stats-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.25);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Mission & Values */
+        .mission-values {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin: 6rem 0;
+        }
+
+        .mission, .values {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .mission:hover, .values:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+        }
+
+        .mission h3, .values h3 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--teal), var(--burnt-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        .mission p {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .values ul {
+            list-style: none;
+        }
+
+        .values li {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+            padding-left: 2rem;
+            position: relative;
+            line-height: 1.8;
+        }
+
+        .values li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--teal);
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        /* Leadership Section */
+        .leadership {
+            padding: 4rem 0;
+        }
+
+        .leadership h2 {
+            text-align: center;
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--teal), var(--burnt-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 3rem;
+        }
+
+        .leader-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 3rem;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .leader-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+        }
+
+        .leader-image {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, var(--teal), var(--burnt-orange));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: white;
+        }
+
+        .leader-info h3 {
+            font-size: 2rem;
+            color: var(--teal);
+            margin-bottom: 0.5rem;
+        }
+
+        .leader-info p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .leader-title {
+            font-size: 1.3rem;
+            color: var(--burnt-orange);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        /* Company Details */
+        .company-details {
+            background: linear-gradient(135deg, rgba(0,128,128,0.05), rgba(204,85,0,0.05));
+            padding: 4rem;
+            border-radius: 20px;
+            margin: 4rem 0;
+        }
+
+        .company-details h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--teal), var(--burnt-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 3rem;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .detail-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .detail-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .detail-card h4 {
+            font-size: 1.3rem;
+            color: var(--teal);
+            margin-bottom: 1rem;
+        }
+
+        .detail-card p {
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        /* BEE Section */
+        .bee-section {
+            background: linear-gradient(135deg, var(--teal), var(--burnt-orange));
+            padding: 5rem;
+            border-radius: 20px;
+            color: white;
+            text-align: center;
+            margin: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bee-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .bee-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .bee-section h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .bee-section p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .bee-number {
+            font-size: 5rem;
+            font-weight: bold;
+            margin: 2rem 0;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-teal), var(--dark-orange));
+            color: white;
+            text-align: center;
+            padding: 2rem 5%;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: linear-gradient(135deg, var(--teal), var(--burnt-orange));
+                width: 100%;
+                padding: 2rem;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0,0,0,0.3);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .company-overview,
+            .mission-values {
+                grid-template-columns: 1fr;
+            }
+
+            .leader-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .leader-image {
+                margin: 0 auto;
+            }
+
+            .overview-text h2,
+            .leadership h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo"><a><img src="assets/RobieCateringLogo .png" height="80" width="80"></a></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="hero-content">
+            <h1>About Us</h1>
+            <p>Excellence in Industrial Catering Since 2019</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="about-content">
+        <!-- Company Overview -->
+        <section class="company-overview fade-in">
+            <div class="overview-image"></div>
+            <div class="overview-text">
+                <h2>Who We Are</h2>
+                <p><strong class="highlight">Rubie Catering (PTY) LTD</strong> was established in 2019 as a wholly women-owned enterprise, proudly contributing <span class="highlight">135% to BEE</span> compliance and transformation in South Africa.</p>
+                <p>Based in the heart of Kathu's main industrial site, we specialize in providing exceptional catering services to mining and factory workers. Our commitment to quality, nutrition, and reliability has made us a trusted partner in the industrial catering sector.</p>
+                <p>We understand the unique demands of industrial work environments and deliver meals that fuel productivity, maintain health, and boost morale among the workforce.</p>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card fade-in">
+                    <div class="stat-number">2019</div>
+                    <div class="stat-label">Established</div>
+                </div>
+                <div class="stat-card fade-in">
+                    <div class="stat-number">135%</div>
+                    <div class="stat-label">BEE Contribution</div>
+                </div>
+                <div class="stat-card fade-in">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Women-Owned</div>
+                </div>
+                <div class="stat-card fade-in">
+                    <div class="stat-number">1000s</div>
+                    <div class="stat-label">Meals Served</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission & Values -->
+        <section class="mission-values">
+            <div class="mission fade-in">
+                <h3>Our Mission</h3>
+                <p>To provide exceptional catering services that nourish and energize the industrial workforce, supporting productivity and wellbeing through quality food preparation, reliable service delivery, and unwavering commitment to food safety standards.</p>
+                <p>We strive to be the preferred catering partner for mining and manufacturing operations across the region, building lasting relationships through consistent excellence.</p>
+            </div>
+            <div class="values fade-in">
+                <h3>Our Values</h3>
+                <ul>
+                    <li><strong>Quality:</strong> We maintain the highest standards in food preparation, ingredients, and service delivery.</li>
+                    <li><strong>Reliability:</strong> Our clients depend on us, and we deliver consistently, every single day.</li>
+                    <li><strong>Empowerment:</strong> As a women-owned business, we champion transformation and economic inclusion.</li>
+                    <li><strong>Safety:</strong> We adhere to strict food safety protocols and hygiene standards.</li>
+                    <li><strong>Community:</strong> We're committed to serving and uplifting the Kathu community.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Leadership -->
+        <section class="leadership fade-in">
+            <h2>Leadership</h2>
+            <div class="leader-card">
+                <div class="leader-image">👩‍💼</div>
+                <div class="leader-info">
+                    <h3>Refilwe Sanah Sietso</h3>
+                    <p class="leader-title">Director & Founder</p>
+                    <p>Refilwe established Rubie Catering with a vision to provide quality catering services to the industrial sector while creating opportunities for women in business. Her leadership and commitment to excellence have been instrumental in building the company's reputation for reliable, high-quality service.</p>
+                    <p>Under her guidance, Rubie Catering has become a trusted name in industrial catering, serving thousands of workers and contributing significantly to BEE transformation goals.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Company Details -->
+        <section class="company-details fade-in">
+            <h2>Company Information</h2>
+            <div class="details-grid">
+                <div class="detail-card">
+                    <h4>📋 Registration</h4>
+                    <p>2019/407801/07</p>
+                </div>
+                <div class="detail-card">
+                    <h4>🏢 Tax Number</h4>
+                    <p>9304130231</p>
+                </div>
+                <div class="detail-card">
+                    <h4>📍 Location</h4>
+                    <p>4207 Mapoteng, Kathu 8446</p>
+                </div>
+                <div class="detail-card">
+                    <h4>📞 Contact</h4>
+                    <p>076 7518 375</p>
+                </div>
+                <div class="detail-card">
+                    <h4>📧 Email</h4>
+                    <p>refilwesietso@gmail.com</p>
+                </div>
+                <div class="detail-card">
+                    <h4>🏦 Banking</h4>
+                    <p>Standard Bank<br>Account: 10154282543</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BEE Section -->
+        <section class="bee-section fade-in">
+            <div class="bee-content">
+                <h2>Women-Owned & BEE Compliant</h2>
+                <div class="bee-number">135%</div>
+                <p>Rubie Catering is 100% women-owned and proudly contributes 135% to Broad-Based Black Economic Empowerment (BEE). We are committed to economic transformation and creating opportunities for women in business. Partner with us to meet your BEE procurement goals while receiving exceptional catering services.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 Robie Catering (PTY) LTD. All rights reserved.</p>
+            <p>Women-Owned | 135% BEE Contribution | Serving Kathu's Industrial Community</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Counter animation for stats
+        const animateCounter = (element, target) => {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 30);
+        };
+
+        // Trigger counter animation when stats section is visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(num => {
+                        const text = num.textContent;
+                        if (text.includes('%')) {
+                            const value = parseInt(text);
+                            num.textContent = '0%';
+                            let current = 0;
+                            const timer = setInterval(() => {
+                                current += 3;
+                                if (current >= value) {
+                                    num.textContent = value + '%';
+                                    clearInterval(timer);
+                                } else {
+                                    num.textContent = current + '%';
+                                }
+                            }, 20);
+                        }
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+    </script>
+</body>
+</html>
